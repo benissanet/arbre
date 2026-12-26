@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbre de Benissanet</title><meta name="claude:search" content="Arbre genealògic navegable amb cercador per nom, fitxa de cada persona i un arbre interactiu que es desplega per generacions, es mou amb el dit i s'amplia, a la manera dels webs de genealogia."><meta name="description" content="Arbre genealògic de Benissanet, segles XVII a XIX.">
+<style>
+:root{--bg:#eef2ef;--card:#fff;--ink:#16302a;--mut:#56695f;--line:#c3cfc8;--acc:#1b6650;--accs:#dcebe4;--warn:#8a5a00;--warns:#f8ecd0;--h:#2f6690;--d:#9a3b57;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c18;--card:#182823;--ink:#e6eeea;--mut:#9db1a7;--line:#34483f;--acc:#7fd0b2;--accs:#1f3c32;--warn:#f0c469;--warns:#3b2f13;--h:#8fc1e6;--d:#ee9db4;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.w{max-width:880px;margin:0 auto;padding:0 16px}header .w{display:flex;gap:14px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.marca{font:600 1.15rem/1.2 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;color:var(--ink);text-decoration:none}
+input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main.w{padding-block:24px 44px}h1,h2{font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.2;text-wrap:balance}h1{font-size:1.9rem;margin:0 0 6px}h2{font-size:1.2rem;margin:30px 0 10px}
+p{margin:0 0 10px;max-width:65ch}.m{color:var(--mut)}
+.cg{display:flex;flex-wrap:wrap;gap:8px}.cg a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;min-height:42px}.cg small{color:var(--mut);margin-left:4px}
+.ls{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.ls li+li{border-top:1px solid var(--line)}.ls a{display:block;padding:10px 14px;text-decoration:none;color:var(--ink)}.ls a:hover{background:var(--accs)}.ls small{display:block;color:var(--mut)}
+.b{display:inline-block;font-size:.82rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--accs);color:var(--acc)}.b.p{background:var(--warns);color:var(--warn)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0}dt{color:var(--mut)}dd{margin:0}
+.av{background:var(--warns);color:var(--ink);border-radius:8px;padding:10px 14px;margin:12px 0}
+.ar{margin-top:6px}.g{display:grid;gap:8px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.n{display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--mut);border-radius:8px;padding:7px 5px;text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.25;min-height:62px;overflow-wrap:anywhere;hyphens:auto}
+a.n:hover{border-color:var(--acc)}.n.M{border-top-color:var(--h)}.n.F{border-top-color:var(--d)}.n small{color:var(--mut);font-size:.8rem}.n.x{background:none;border-style:dashed;color:var(--mut)}.g4 .n{font-size:.8rem}.g4 .n small{font-size:.74rem}
+.jo{border-width:2px;border-top-width:4px;font-weight:600;max-width:340px;margin:0 auto;font-size:1rem}
+.c2,.c4,.c1{height:16px;display:grid}.c4{grid-template-columns:1fr 1fr}.c4 i,.c2 i{position:relative;display:block}
+.c4 i:before,.c2 i:before{content:"";position:absolute;left:25%;right:25%;top:0;height:8px;border:1px solid var(--line);border-top:0}.c4 i:after,.c2 i:after{content:"";position:absolute;left:50%;top:8px;height:8px;border-left:1px solid var(--line)}
+.fm{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}.fm p{margin-bottom:8px}.fm .g{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.fm .n{background:var(--bg)}
+button{font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--acc);margin-top:12px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding-block:18px 40px;color:var(--mut);font-size:.92rem}
+.gr{color:var(--mut);font-size:.95rem;margin:0 0 8px}.pr{display:inline-block;background:var(--acc);color:var(--card);text-decoration:none;font-weight:600;border-radius:8px;padding:11px 18px;margin:14px 0 2px}
+#t{position:relative;height:calc(100dvh - var(--hh,68px));overflow:hidden;touch-action:none;cursor:grab;background:var(--bg);user-select:none;-webkit-user-select:none}#t.g{cursor:grabbing}#t[hidden]{display:none}
+#v{position:absolute;left:0;top:0;transform-origin:0 0}#v svg{position:absolute;overflow:visible;left:0;top:0;width:1px;height:1px}#v path{fill:none;stroke:var(--mut);stroke-width:1.6;opacity:.65}
+.k{position:absolute;left:-76px;top:-32px;width:152px;height:64px;transition:transform .28s ease}.k.nou{animation:ap .3s}@keyframes ap{from{opacity:0}}
+.k>.n{width:100%;height:100%;margin:0;font:inherit;font-size:13.5px;line-height:1.2;padding:4px 6px;min-height:0;overflow:hidden;color:var(--ink)}.k>.n small{font-size:12px}.k.fo>.n{background:var(--accs);border:2px solid var(--acc);border-top-width:4px;font-weight:600}.k.pb>.n{border-style:dashed;border-top-style:solid}.k.se>.n{outline:3px solid var(--acc);outline-offset:1px}
+.o{position:absolute;left:50%;width:30px;height:30px;margin:0 0 0 -15px;padding:0;border-radius:50%;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);font:700 19px/1 system-ui;z-index:2}.o.u{top:-34px}.o.d{bottom:-34px}.o:after{content:"";position:absolute;inset:-8px}
+.ei{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px)}.ei button,.pa button{margin:0;min-height:44px;min-width:44px;padding:8px 13px}
+.pa{position:absolute;right:12px;top:12px;width:min(330px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px #0003;cursor:auto;user-select:text;-webkit-user-select:text}.pa[hidden]{display:none}.pa h2{margin:0 40px 2px 0}.pa .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:22px}.pa .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pa dl{margin:8px 0}.pa p{margin:0 0 4px}
+@media(max-width:480px){.ei{left:8px;bottom:8px;flex-wrap:nowrap;max-width:none}.ei button{padding:8px 10px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.k{transition:none}.k.nou{animation:none}}
+</style></head><body>
+<header><div class="w"><a class="marca" href="#">Arbre de Benissanet</a><input id="q" type="search" placeholder="Cerca nom i cognoms" aria-label="Cerca una persona" autocomplete="off"></div></header>
+<main class="w" id="m"></main>
+<div id="t" hidden aria-label="Arbre interactiu"><div id="v"><svg aria-hidden="true"></svg></div><div class="pa" hidden></div><div class="ei"><button data-a="mes">+ Generació</button><button data-a="rep">Replega</button><button data-a="fit">Ajusta</button><button data-a="in" aria-label="Amplia">＋</button><button data-a="out" aria-label="Redueix">−</button></div></div>
+<footer id="pe"><div class="w"><p>Les unions entre documents s'han fet amb un programa i la majoria no s'han revisat a mà. Hi pot haver errors i persones repetides.</p><p>Els noms de pila són en català; els cognoms no es tradueixen, només se n'unifica la grafia. «ca.» vol dir data aproximada. Actualitzat el <span id="hui"></span>.</p></div></footer>
+<script src="dades.js"></script>
+<script>
+if(!window.BBDD)document.getElementById("m").innerHTML="<h1>Falten les dades</h1><p>El fitxer <b>dades.js</b> ha de ser a la mateixa carpeta que aquesta pàgina.</p>";
+const D=window.BBDD,P=D.persones,F=D.families,G=D.grafies,$=document.getElementById('m'),q=document.getElementById('q');
+// persona: [nom,cognoms,sexe,naix,bateig,mort,ofici,pares[],famílies[],estat,possibles[],anyordre]  família: [home,dona,data,fills[],estat]
+const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ids=Object.keys(P),IX=ids.map(i=>[i,N(P[i][0]+' '+P[i][1]+' '+P[i][1].split(' ').map(s=>(G[s]||[]).join(' ')).join(' ')).split(/[\s'-]+/)]),gra=s=>G[s]?` (${E(G[s].join(', '))})`:'';
+const nom=i=>E((P[i][0]||'?')+' '+(P[i][1]||'')).trim(),vida=i=>{const p=P[i],a=p[4]||p[3],y=s=>s.replace(/^\d.*\/(\d{4})$/,'$1');return a||p[5]?(a?y(a):'?')+' – '+(p[5]?y(p[5]):'?'):''};
+const bx=(i,c='')=>i?`<a class="n ${P[i][2]} ${c}" href="#${i}"><span>${nom(i)}</span><small>${E(vida(i))}</small></a>`:`<div class="n x"><span>No consta</span></div>`;
+const slug=s=>'cognom-'+N(s).replace(/[^a-z0-9]+/g,'-'),li=(l,pre='')=>'<ul class="ls">'+l.map(i=>{const s=P[i][8].map(f=>F[f][0]==i?F[f][1]:F[f][0]).filter(Boolean).map(nom);return`<li><a href="#${pre}${i}">${nom(i)}<small>${[E(vida(i)),s.length?'cònjuge: '+s.join('; '):''].filter(Boolean).join(' · ')||'sense dates'}</small></a></li>`}).join('')+'</ul>';
+const EST={Confirmada:'Identificació confirmada',Provada:'Identificació provada per regla',Probable:'Identificació probable'};
+const cog={};for(const i of ids)for(const s of new Set(P[i][1].split(' ')))if(s.length>1&&s!='?')cog[s]=(cog[s]||0)+1;
+function llista(l,t,n=60){$.innerHTML=`<h1>${t}</h1><p class="m">${l.length==1?'1 persona':l.length+' persones'}</p>`+(l.length?li(l.slice(0,n)):'<p>Prova amb menys paraules, o només amb el cognom.</p>')+(l.length>n?`<button>Mostra'n més</button>`:'');const b=$.querySelector('button');if(b)b.onclick=()=>llista(l,t,n+120)}
+const ord=(a,b)=>N(P[a][0]).localeCompare(N(P[b][0]))||(P[a][11]||9999)-(P[b][11]||9999);
+const fon=new Map();function prof(i){if(fon.has(i))return fon.get(i);fon.set(i,0);const f=P[i][7][0];const v=f?1+Math.max(0,...[F[f][0],F[f][1]].filter(Boolean).map(prof)):0;fon.set(i,v);return v}
+const fod=new Map();function desc(i){if(fod.has(i))return fod.get(i);fod.set(i,0);let v=0;for(const f of P[i][8])for(const k of F[f][3])v=Math.max(v,1+desc(k));fod.set(i,v);return v}
+function exem(){const v=new Set,o=[];for(const[i]of ids.filter(i=>P[i][0]&&prof(i)>1&&desc(i)>1).map(i=>[i,prof(i)+desc(i)]).sort((a,b)=>b[1]-a[1])){const c=P[i][1].split(' ')[0];if(!v.has(c)){v.add(c);o.push(i)}if(o.length==5)break}return o}
+function inici(){const c=Object.entries(cog).sort((a,b)=>b[1]-a[1]),ch=(l,g)=>'<div class="cg">'+l.map(([s,n])=>`<a href="#${slug(s)}">${E(s)}${g?`<small>${gra(s)}</small>`:''}<small>${n}</small></a>`).join('')+'</div>';
+$.innerHTML=`<h1>Famílies de Benissanet, segles XVII a XIX</h1><p>${ids.length.toLocaleString('ca')} persones i ${Object.keys(F).length.toLocaleString('ca')} famílies. Cerca algú pel nom, o comença per un cognom.</p><h2>Obre un arbre interactiu</h2><p class="m">Els que tenen més generacions conegudes:</p>${li(exem(),'arbre-')}<h2>Cognoms més comuns</h2>${ch(c.slice(0,24))}<h2>Tots els cognoms</h2><div id="tc"><button>Mostra els ${c.length} cognoms</button></div>`;
+$.querySelector('#tc button').onclick=()=>{$.querySelector('#tc').innerHTML=ch(c.slice().sort((a,b)=>a[0].localeCompare(b[0],'ca')),1)}}
+function fitxa(i){const p=P[i],pf=p[7][0],pa=pf?F[pf]:[0,0],g=x=>x&&P[x][7][0]?F[P[x][7][0]]:[0,0],a=g(pa[0]),b=g(pa[1]),av=[a[0],a[1],b[0],b[1]];
+const gf=[...new Set(p[1].split(' '))].filter(s=>G[s]).map(s=>'<b>'+E(s)+'</b>'+gra(s));let h=`<h1>${nom(i)}</h1>`+(gf.length?`<p class="gr">${gf.join(' · ')}</p>`:'')+(p[9]?`<span class="b ${p[9]=='Probable'?'p':''}">${EST[p[9]]}</span>`:'');
+const r=[['Bateig',p[4]],['Naixement',p[4]?'':p[3]],['Defunció',p[5]],['Ofici',p[6]]].filter(x=>x[1]);if(r.length)h+='<dl>'+r.map(x=>`<dt>${x[0]}</dt><dd>${E(x[1])}</dd>`).join('')+'</dl>';
+if(p[7].length>1)h+=`<div class="av">Les fonts donen pares diferents: ${p[7].map(f=>[F[f][0],F[f][1]].filter(Boolean).map(x=>`<a href="#${x}">${nom(x)}</a>`).join(' i ')).join('; o bé ')}.</div>`;
+if(p[10].length)h+=`<div class="av">Podria ser la mateixa persona que ${p[10].map(x=>`<a href="#${x}">${nom(x)}</a>${vida(x)?' ('+E(vida(x))+')':''}`).join(', ')}.</div>`;
+h+=`<a class="pr" href="#arbre-${i}">Obre l'arbre interactiu</a>`;h+='<h2>Família</h2><div class="ar">';if(pf){if(av.some(Boolean))h+=`<div class="g g4">${av.map(x=>bx(x)).join('')}</div><div class="c4"><i></i><i></i></div>`;h+=`<div class="g g2">${bx(pa[0])}${bx(pa[1])}</div><div class="c2"><i></i></div>`}
+h+=`<div class="n ${p[2]} jo"><span>${nom(i)}</span><small>${E(vida(i))}</small></div>`;if(!pf)h+='<p class="m" style="text-align:center;margin:10px auto">No en coneixem els pares.</p>';
+for(const f of p[8]){const x=F[f],c=x[0]==i?x[1]:x[0];h+=`<section class="fm"><p>${x[2]?(x[5]?'Capítols matrimonials ':'Casament ')+E(x[2]):'Parella'} amb ${c?`<a href="#${c}"><b>${nom(c)}</b></a>`:'algú que no consta'}${x[4]=='PROBABLE'?' <span class="b p">Família probable</span>':''}</p>${x[3].length?`<div class="g">${x[3].map(k=>bx(k)).join('')}</div>`:'<p class="m">Sense fills coneguts.</p>'}</section>`}
+if(pf){const s=F[pf][3].filter(k=>k!=i);if(s.length)h+=`<h2>Germans</h2><div class="fm"><div class="g">${s.map(k=>bx(k)).join('')}</div></div>`}
+$.innerHTML=h+'</div>';document.title=(p[0]||'?')+' '+p[1]+' · Arbre de Benissanet'}
+const T=document.getElementById('t');function cerca(){const t=N(q.value).split(/[\s'-]+/).filter(Boolean);if(!t.length)return ruta();$.hidden=pe.hidden=false;T.hidden=true;const l=[];for(const[i,w]of IX){let s=0;if(t.every(x=>{const e=w.includes(x);if(e)s++;return e||w.some(y=>y.startsWith(x))}))l.push([i,s])}
+llista(l.sort((a,b)=>b[1]-a[1]||ord(a[0],b[0])).map(x=>x[0]),`Resultats per a «${E(q.value.trim())}»`)}
+function ruta(){let h=location.hash.slice(1);document.title='Arbre de Benissanet';const m=/^arbre-(\w+)$/.exec(h),ar=m&&P[m[1]];$.hidden=pe.hidden=!!ar;t.hidden=!ar;if(ar){obre(m[1]);return}
+if(P[h])fitxa(h);else if(h.startsWith('cognom-')){const s=Object.keys(cog).filter(x=>slug(x)==h);llista(ids.filter(i=>P[i][1].split(' ').some(x=>s.includes(x))).sort(ord),'Cognom '+s.map(x=>E(x)+gra(x)).join(' / '))}else inici();scrollTo(0,0)}
+
+// ---------- arbre interactiu
+const V=document.getElementById('v'),S=V.querySelector('svg'),PA=T.querySelector('.pa'),pe=document.getElementById('pe'),t=T,CW=152,CH=64,SX=20,FY=84,SP=CW+26;
+let foc,ob=new Set,x0=0,y0=0,z=1,pos=new Map,els=new Map,sel;
+const pares=i=>{const f=P[i][7][0];return f?[F[f][0],F[f][1]].filter(Boolean):[]},pot=i=>P[i][8].some(f=>F[f][3].length||(F[f][0]&&F[f][1]));
+const mou=(o,d)=>({l:o.l+d,r:o.r+d,N:o.N.map(n=>({...n,x:n.x+d})),L:o.L.map(p=>p.map(([a,b])=>[a+d,b]))});
+function junts(a){let x=0;const o=[];for(const s of a){o.push(mou(s,x-s.l));x+=s.r-s.l+SX}return o}
+const uneix=(a,b)=>({l:Math.min(a.l,b.l),r:Math.max(a.r,b.r),N:[...a.N,...b.N],L:[...a.L,...b.L]});
+function amunt(i,k,n){const y=-n*(CH+FY);let o={l:-CW/2,r:CW/2,N:[{i,k,x:0,y,u:pares(i).length?1:0}],L:[]};const p=ob.has(k)?pares(i):[];if(!p.length)return o;
+const a=junts(p.map((j,q)=>amunt(j,k+'.'+q,n+1))),c=a.map(s=>s.N[0].x),m=(c[0]+c[c.length-1])/2;for(const s of a){const w=mou(s,-m),cx=w.N[0].x;o=uneix(o,w);o.L.push([[0,y-CH/2],[0,y-CH/2-FY/2],[cx,y-CH/2-FY/2],[cx,y-CH/2-FY]])}return o}
+function avall(i,k,n){const y=n*(CH+FY);let o={l:-CW/2,r:CW/2,N:[{i,k,x:0,y,d:pot(i)?1:0}],L:[]};if(!ob.has(k)||!pot(i))return o;const fs=P[i][8].filter(f=>F[f][3].length||(F[f][0]&&F[f][1])),g=[];
+fs.forEach((f,q)=>{const c=F[f][0]==i?F[f][1]:F[f][0],x=(q+1)*SP;o.N.push({i:c||0,k:k+'s'+q,x,y,s:1});o.L.push([[x-SP+CW/2,y],[x-CW/2,y]]);F[f][3].forEach((j,e)=>g.push([q,avall(j,k+'.'+q+'.'+e,n+1)]))});o.r=fs.length*SP+CW/2;
+if(g.length){const a=junts(g.map(x=>x[1])),m=(a[0].l+a[a.length-1].r)/2,d=(o.l+o.r)/2-m;a.forEach((s,e)=>{const w=mou(s,d),q=g[e][0],ax=(q+.5)*SP,my=y+CH/2+FY/2+(q%3-1)*9,cx=w.N[0].x;o=uneix(o,w);o.L.push([[ax,y],[ax,my],[cx,my],[cx,y+CH/2+FY]])})}return o}
+function calc(){const u=amunt(foc,'u',0),d=avall(foc,'d',0);u.N[0].k='f';const h=d.N[0];h.k='f';h.u=u.N[0].u;return{N:[...d.N,...u.N.slice(1)],L:[...d.L,...u.L],l:Math.min(u.l,d.l),r:Math.max(u.r,d.r)}}
+const vis=()=>{V.style.transform=`translate(${x0}px,${y0}px) scale(${z})`};
+function pinta(anc){const o=calc();if(anc){const v=pos.get(anc),w=o.N.find(n=>n.k==anc);if(v&&w){x0+=(v.x-w.x)*z;y0+=(v.y-w.y)*z}}
+pos=new Map(o.N.map(n=>[n.k,n]));for(const[k,e]of els)if(!pos.has(k)){e.remove();els.delete(k)}
+for(const n of o.N){let e=els.get(n.k);if(!e){e=document.createElement('div');e.className='k nou';e.dataset.k=n.k;V.append(e);els.set(n.k,e)}
+const p=n.i&&P[n.i],ku=n.k=='f'?'u':n.k,kd=n.k=='f'?'d':n.k,bt=(c,k,q)=>`<button class="o ${c}" data-o="${k}" aria-expanded="${ob.has(k)}" aria-label="${ob.has(k)?'Amaga':'Mostra'} ${q} de ${nom(n.i)}">${ob.has(k)?'−':'+'}</button>`;
+e.classList.toggle('fo',n.k=='f');e.classList.toggle('pb',!!p&&p[9]=='Probable');e.classList.toggle('se',sel==n.k);
+e.innerHTML=p?`<button class="n ${p[2]}"><span>${nom(n.i)}</span><small>${E(vida(n.i))}</small></button>`+(n.u?bt('u',ku,'els pares'):'')+(n.d?bt('d',kd,'la família'):''):'<div class="n x">No consta</div>';e.style.transform=`translate(${n.x}px,${n.y}px)`}
+S.innerHTML=o.L.map(p=>`<path d="M${p.map(a=>a.map(v=>v.toFixed(1)).join(' ')).join('L')}"/>`).join('');vis();return o}
+function ajusta(){const N=[...pos.values()],xs=N.map(n=>n.x),ys=N.map(n=>n.y),l=Math.min(...xs)-CW/2-14,r=Math.max(...xs)+CW/2+14,a=Math.min(...ys)-CH/2-40,b=Math.max(...ys)+CH/2+40,w=T.clientWidth,h=T.clientHeight-64;z=Math.min(1.1,w/(r-l),h/(b-a));if(z<.45){z=.45;const f=pos.get('f');x0=w/2-f.x*z;y0=h*.6-f.y*z}else{x0=(w-(l+r)*z)/2;y0=(h-(a+b)*z)/2}vis()}
+function obre(i){document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');foc=i;sel=null;PA.hidden=true;ob=new Set(['u','u.0','u.1','d']);for(const e of els.values())e.remove();els.clear();pinta();ajusta();document.title='Arbre de '+(P[i][0]||'?')+' '+P[i][1];scrollTo(0,0)}
+function mostra(n){sel=n.k;const i=n.i,p=P[i],gf=[...new Set(p[1].split(' '))].filter(s=>G[s]).map(s=>'<b>'+E(s)+'</b>'+gra(s)),r=[['Bateig',p[4]],['Naixement',p[4]?'':p[3]],['Defunció',p[5]],['Ofici',p[6]]].filter(x=>x[1]);
+PA.innerHTML=`<button class="x" aria-label="Tanca">×</button><h2>${nom(i)}</h2>${gf.length?`<p class="gr">${gf.join(' · ')}</p>`:''}${p[9]?`<span class="b ${p[9]=='Probable'?'p':''}">${EST[p[9]]}</span>`:''}${r.length?'<dl>'+r.map(x=>`<dt>${x[0]}</dt><dd>${E(x[1])}</dd>`).join('')+'</dl>':''}${p[7].length>1?'<p class="m">Les fonts en donen pares diferents.</p>':''}${p[10].length?'<p class="m">Podria estar repetida. Mira la fitxa.</p>':''}<div class="ac">${i!=foc?`<a class="pr" style="margin:0" href="#arbre-${i}">Posa al centre</a>`:''}<button data-f="${i}">Obre la fitxa</button></div>`;PA.hidden=false;pinta()}
+function zoom(f,cx=T.clientWidth/2,cy=T.clientHeight/2){const n=Math.min(2,Math.max(.12,z*f));x0=cx-(cx-x0)*n/z;y0=cy-(cy-y0)*n/z;z=n;vis()}
+const pt=new Map;let mog=0;
+T.addEventListener('pointerdown',e=>{if(e.target.closest('.pa,.ei'))return;pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==1)mog=0});
+addEventListener('pointermove',e=>{const a=pt.get(e.pointerId);if(!a)return;const b=[e.clientX,e.clientY];if(pt.size==1){const dx=b[0]-a[0],dy=b[1]-a[1];mog+=Math.abs(dx)+Math.abs(dy);if(mog>6){T.classList.add('g');x0+=dx;y0+=dy;vis()}}else{const o=[...pt].find(x=>x[0]!=e.pointerId)[1],R=T.getBoundingClientRect(),d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])||1;mog=99;x0+=(b[0]-a[0])/2;y0+=(b[1]-a[1])/2;zoom(d(b,o)/d(a,o),(b[0]+o[0])/2-R.left,(b[1]+o[1])/2-R.top)}pt.set(e.pointerId,b)});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{pt.delete(e.pointerId);if(!pt.size)T.classList.remove('g')});
+T.addEventListener('wheel',e=>{if(e.target.closest('.pa'))return;e.preventDefault();const R=T.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX-R.left,e.clientY-R.top)},{passive:false});
+T.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.closest('.k')&&mog>6&&e.detail){mog=0;return}
+if(d.o){ob.has(d.o)?[...ob].forEach(k=>{if(k==d.o||k.startsWith(d.o+'.'))ob.delete(k)}):ob.add(d.o);const k=b.closest('.k').dataset.k;pinta(k);const g=els.get(k)?.querySelector(`[data-o="${d.o}"]`);g&&g.focus({preventScroll:true})}
+else if(d.a=='in')zoom(1.3);else if(d.a=='out')zoom(1/1.3);else if(d.a=='fit')ajusta();else if(d.a=='rep'){ob=new Set(['u','d']);pinta();ajusta()}
+else if(d.a=='mes'){const a=new Set(ob);for(const n of pos.values()){if(n.u)ob.add(n.k=='f'?'u':n.k);if(n.d)ob.add(n.k=='f'?'d':n.k)}if(calc().N.length>400){ob=a;b.textContent='Massa gran';setTimeout(()=>b.textContent='+ Generació',1500)}else{pinta('f');ajusta()}}
+else if(d.f)location.hash=d.f;else if(b.className=='x'){PA.hidden=true;sel=null;pinta()}else if(b.closest('.k')){const n=pos.get(b.closest('.k').dataset.k);mostra(n)}});
+addEventListener('resize',()=>{if(!T.hidden)document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')});
+document.getElementById('hui').textContent=D.actualitzat;q.oninput=cerca;addEventListener('hashchange',()=>{q.value='';ruta()});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&(a.getAttribute('href')===location.hash||(a.getAttribute('href')=='#'&&!location.hash))){e.preventDefault();q.value='';ruta()}});ruta();
+</script></body></html>
